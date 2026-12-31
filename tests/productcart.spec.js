@@ -5,7 +5,7 @@ import { AddtoCart } from '../pages/addtocart'
 import data from '../utils/logincredentials.json' with { type: 'json' }
 //import data from '../utils/placeorder.json' with { type: 'json' }
 
-test('Phone purchase to cart',async({page})=>{
+test.only('Phone purchase to cart',async({page})=>{
     const username = data.validusername
     const password = data.validpassword
     const login = new LoginPage(page)
@@ -34,8 +34,8 @@ test('Phone purchase to cart',async({page})=>{
     await sort.creditcard()
     await sort.month()
     await sort.year()
-   // await sort.purchase()
-   // await sort.purchaseAssertion()
+    await sort.purchase()
+    await sort.purchaseAssertion()
 
 })
 
